@@ -92,6 +92,16 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Energy: 3"
 
+[node name="DeckCountLabel" type="Label" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Draw Pile: 0"
+
+[node name="DiscardCountLabel" type="Label" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Discard: 0"
+
 [node name="CenterColumn" type="VBoxContainer" parent="RootMargin/RootVBox/MainRow"]
 layout_mode = 2
 size_flags_horizontal = 5
@@ -193,9 +203,16 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "End Turn"
 
+[node name="RestartButton" type="Button" parent="RootMargin/RootVBox/FooterRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Restart"
+
 [node name="ResultLabel" type="Label" parent="RootMargin/RootVBox/FooterRow"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Result: In Progress"
 
 [connection signal="pressed" from="RootMargin/RootVBox/FooterRow/EndTurnButton" to="." method="_on_end_turn_pressed"]
+[connection signal="pressed" from="RootMargin/RootVBox/FooterRow/RestartButton" to="." method="_on_restart_button_pressed"]

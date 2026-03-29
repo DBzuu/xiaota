@@ -1,10 +1,19 @@
 class_name BattleState
 extends Resource
 
-var turn_number: int = 1
-var phase: String = "player_turn"
-var result: String = "in_progress"
+const PHASE_PLAYER := "player_turn"
+const PHASE_ENEMY := "enemy_turn"
+const PHASE_FINISHED := "finished"
+
+const RESULT_IN_PROGRESS := "in_progress"
+const RESULT_VICTORY := "victory"
+const RESULT_DEFEAT := "defeat"
+
+var turn_number: int = 0
+var phase: String = PHASE_PLAYER
+var result: String = RESULT_IN_PROGRESS
 var log_text: String = ""
+var cards_per_turn: int = 5
 
 var player: PlayerState
 var enemy: EnemyState
@@ -15,4 +24,4 @@ var discard_pile: Array[CardData] = []
 
 
 func is_finished() -> bool:
-	return result != "in_progress"
+	return result != RESULT_IN_PROGRESS
