@@ -13,6 +13,7 @@ var turn_number: int = 0
 var phase: String = PHASE_PLAYER
 var result: String = RESULT_IN_PROGRESS
 var log_text: String = ""
+var log_lines: Array[String] = []
 var cards_per_turn: int = 5
 
 var player: PlayerState
@@ -25,3 +26,10 @@ var discard_pile: Array[CardData] = []
 
 func is_finished() -> bool:
 	return result != RESULT_IN_PROGRESS
+
+
+func push_log(message: String) -> void:
+	log_lines.append(message)
+	while log_lines.size() > 6:
+		log_lines.remove_at(0)
+	log_text = "\n".join(log_lines)

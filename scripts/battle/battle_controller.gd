@@ -31,7 +31,9 @@ func start_test_battle() -> void:
 	state.draw_pile.shuffle()
 	state.hand.clear()
 	state.discard_pile.clear()
-	state.log_text = "Battle initialized."
+	state.log_lines.clear()
+	state.log_text = ""
+	state.push_log("Battle initialized.")
 
 	_start_player_turn()
 
@@ -49,17 +51,15 @@ func play_card(card_index: int) -> bool:
 
 	var card = state.hand[card_index]
 	if card.cost > state.player.energy:
-		state.log_text = "Not enough energy to play %s." % card.display_name
+		state.push_log("Not enough energy to play %s." % card.display_name)
 		return false
 
 	state.player.energy -= card.cost
 	state.hand.remove_at(card_index)
 	_resolve_card(card)
 	state.discard_pile.append(card)
+	state.push_log("Played %s." % card.display_name)
 	_check_battle_end()
-
-	if not state.is_finished():
-		state.log_text = "Played %s." % card.display_name
 
 	return true
 
@@ -72,7 +72,7 @@ func end_turn() -> void:
 		state.discard_pile.append(card)
 	state.hand.clear()
 	state.phase = BattleState.PHASE_ENEMY
-	state.log_text = "Enemy turn."
+	state.push_log("Enemy turn.")
 
 	_enemy_take_turn()
 
@@ -86,7 +86,7 @@ func _start_player_turn() -> void:
 	state.player.block = 0
 	state.player.energy = state.player.max_energy
 	_draw_cards(state.cards_per_turn)
-	state.log_text = "Turn %d started. Draw %d cards." % [state.turn_number, state.hand.size()]
+	state.push_log("Turn %d started. Draw %d cards." % [state.turn_number, state.hand.size()])
 
 
 func _enemy_take_turn() -> void:
@@ -98,7 +98,7 @@ func _enemy_take_turn() -> void:
 	var unblocked_damage: int = max(damage - state.player.block, 0)
 	state.player.block = max(state.player.block - damage, 0)
 	state.player.hp = max(state.player.hp - unblocked_damage, 0)
-	state.log_text = "%s attacks for %d." % [state.enemy.display_name, damage]
+	state.push_log("%s attacks for %d." % [state.enemy.display_name, damage])
 	_check_battle_end()
 
 
@@ -163,9 +163,9 @@ func _check_battle_end() -> void:
 		state.enemy.hp = 0
 		state.result = BattleState.RESULT_VICTORY
 		state.phase = BattleState.PHASE_FINISHED
-		state.log_text = "Victory! Enemy defeated."
+		state.push_log("Victory! Enemy defeated.")
 	elif state.player.hp <= 0:
 		state.player.hp = 0
 		state.result = BattleState.RESULT_DEFEAT
 		state.phase = BattleState.PHASE_FINISHED
-		state.log_text = "Defeat. Player fell in battle."
+		state.push_log("Defeat. Player fell in battle.")

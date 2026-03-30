@@ -28,7 +28,7 @@ func _ready() -> void:
 
 func _refresh_view() -> void:
 	var battle_state = battle_controller.state
-	turn_label.text = "Turn %d | Phase: %s" % [battle_state.turn_number, battle_state.phase]
+	turn_label.text = "Turn %d | Phase: %s" % [battle_state.turn_number, _format_state_label(battle_state.phase)]
 	player_name_label.text = "Name: %s" % battle_state.player.display_name
 	player_hp_label.text = "HP: %d / %d" % [battle_state.player.hp, battle_state.player.max_hp]
 	player_block_label.text = "Block: %d" % battle_state.player.block
@@ -41,7 +41,7 @@ func _refresh_view() -> void:
 	enemy_intent_label.text = "Intent: %s for %d" % [battle_state.enemy.intent_text, battle_state.enemy.intent_value]
 
 	log_label.text = battle_state.log_text
-	result_label.text = "Result: %s" % battle_state.result.capitalize()
+	result_label.text = "Result: %s" % _format_state_label(battle_state.result)
 	end_turn_button.disabled = battle_state.is_finished() or battle_state.phase != BattleState.PHASE_PLAYER
 	restart_button.visible = battle_state.is_finished()
 	_refresh_hand()
@@ -76,3 +76,7 @@ func _on_end_turn_pressed() -> void:
 func _on_restart_button_pressed() -> void:
 	battle_controller.restart_battle()
 	_refresh_view()
+
+
+func _format_state_label(value: String) -> String:
+	return value.replace("_", " ").capitalize()
