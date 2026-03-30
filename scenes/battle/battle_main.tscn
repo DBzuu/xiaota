@@ -1,0 +1,218 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_main.gd" id="1"]
+
+[node name="BattleMain" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0823529, 0.0941176, 0.137255, 1)
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 32.0
+offset_right = -48.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HeaderLabel" type="Label" parent="RootMargin/RootVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "M1-00 Battle Baseline"
+
+[node name="TurnLabel" type="Label" parent="RootMargin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Turn 1 | Phase: player_turn"
+
+[node name="MainRow" type="HBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PlayerPanel" type="PanelContainer" parent="RootMargin/RootVBox/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="RootMargin/RootVBox/MainRow/PlayerPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Player"
+
+[node name="PlayerNameLabel" type="Label" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Name: Ironclad Prototype"
+
+[node name="PlayerHpLabel" type="Label" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HP: 80 / 80"
+
+[node name="PlayerBlockLabel" type="Label" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Block: 0"
+
+[node name="PlayerEnergyLabel" type="Label" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Energy: 3"
+
+[node name="DeckCountLabel" type="Label" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Draw Pile: 0"
+
+[node name="DiscardCountLabel" type="Label" parent="RootMargin/RootVBox/MainRow/PlayerPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Discard: 0"
+
+[node name="CenterColumn" type="VBoxContainer" parent="RootMargin/RootVBox/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 5
+theme_override_constants/separation = 20
+
+[node name="LogPanel" type="PanelContainer" parent="RootMargin/RootVBox/MainRow/CenterColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="RootMargin/RootVBox/MainRow/CenterColumn/LogPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/RootVBox/MainRow/CenterColumn/LogPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="RootMargin/RootVBox/MainRow/CenterColumn/LogPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Battle Log"
+
+[node name="LogLabel" type="Label" parent="RootMargin/RootVBox/MainRow/CenterColumn/LogPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+text = "Baseline scene loaded. Waiting for battle systems."
+
+[node name="HandPanel" type="PanelContainer" parent="RootMargin/RootVBox/MainRow/CenterColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="RootMargin/RootVBox/MainRow/CenterColumn/HandPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/RootVBox/MainRow/CenterColumn/HandPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="RootMargin/RootVBox/MainRow/CenterColumn/HandPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Hand"
+
+[node name="HandContainer" type="HBoxContainer" parent="RootMargin/RootVBox/MainRow/CenterColumn/HandPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EnemyPanel" type="PanelContainer" parent="RootMargin/RootVBox/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="RootMargin/RootVBox/MainRow/EnemyPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin/RootVBox/MainRow/EnemyPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="RootMargin/RootVBox/MainRow/EnemyPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Enemy"
+
+[node name="EnemyNameLabel" type="Label" parent="RootMargin/RootVBox/MainRow/EnemyPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Name: Training Slime"
+
+[node name="EnemyHpLabel" type="Label" parent="RootMargin/RootVBox/MainRow/EnemyPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HP: 40 / 40"
+
+[node name="EnemyIntentLabel" type="Label" parent="RootMargin/RootVBox/MainRow/EnemyPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+text = "Intent: Attack for 6"
+
+[node name="FooterRow" type="HBoxContainer" parent="RootMargin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="EndTurnButton" type="Button" parent="RootMargin/RootVBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "End Turn"
+
+[node name="RestartButton" type="Button" parent="RootMargin/RootVBox/FooterRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Restart"
+
+[node name="ResultLabel" type="Label" parent="RootMargin/RootVBox/FooterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Result: In Progress"
+
+[connection signal="pressed" from="RootMargin/RootVBox/FooterRow/EndTurnButton" to="." method="_on_end_turn_pressed"]
+[connection signal="pressed" from="RootMargin/RootVBox/FooterRow/RestartButton" to="." method="_on_restart_button_pressed"]
